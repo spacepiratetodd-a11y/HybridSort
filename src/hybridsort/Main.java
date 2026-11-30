@@ -1,5 +1,4 @@
 package hybridsort;
-package;
 
 import java.util.Arrays;
 
@@ -14,7 +13,7 @@ public class Main {
         int[] insertionArray = numbers.clone();
         int[] hybridArray = numbers.clone();
 
-        QuickSort quick = new QuickSort();
+        Quicksort quick = new Quicksort();
         quick.sort(quickArray);
 
         InsertionSort insertion =
