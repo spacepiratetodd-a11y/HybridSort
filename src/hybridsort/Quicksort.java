@@ -1,4 +1,6 @@
-public class QuickSort {
+package hybridsort;
+
+public class Quicksort {
 
     public void sort(int[] arr) {
         quickSort(arr, 0, arr.length - 1);
