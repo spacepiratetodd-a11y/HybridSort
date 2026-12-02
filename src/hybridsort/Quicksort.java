@@ -19,6 +19,12 @@ public class Quicksort {
 
     private int partition(int[] arr, int low, int high) {
 
+        // Find middle element
+        int middle = (low + high) / 2;
+
+        // Move middle element to the end
+        swap(arr, middle, high);
+
         int pivot = arr[high];
         int i = low - 1;
 
