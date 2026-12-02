@@ -1,12 +1,10 @@
 package hybridsort;
 
-import java.util.Arrays;
 import java.util.Random;
 
 public class Main {
 
     private static final int[] THRESHOLDS = {4, 8, 16, 32};
-
     private static final int[] SIZES = {100, 1000, 10000};
 
     public static void main(String[] args) {
@@ -14,11 +12,8 @@ public class Main {
         for (int size : SIZES) {
 
             testPattern("Random", createRandomArray(size));
-
             testPattern("Sorted", createSortedArray(size));
-
             testPattern("Reverse Sorted", createReverseArray(size));
-
             testPattern("Nearly Sorted", createNearlySortedArray(size));
         }
     }
@@ -31,11 +26,9 @@ public class Main {
         System.out.println("=================================");
 
         runQuickSort(original);
-
         runInsertionSort(original);
 
         for (int threshold : THRESHOLDS) {
-
             runHybridSort(original, threshold);
         }
     }
@@ -44,87 +37,45 @@ public class Main {
 
         int[] copy = original.clone();
 
-        System.out.println("\nQUICKSORT");
-
-        if (copy.length <= 100) {
-
-            System.out.println("Before: " + Arrays.toString(copy));
-        }
-
         Quicksort quick = new Quicksort();
 
         long start = System.nanoTime();
-
         quick.sort(copy);
-
         long end = System.nanoTime();
 
-        if (copy.length <= 100) {
-
-            System.out.println("After:  " + Arrays.toString(copy));
-        }
-
-        System.out.println("NanoTime: " + (end - start));
-
         verifySorted(copy);
+
+        System.out.println("Quicksort:              " + (end - start) + " ns");
     }
 
     private static void runInsertionSort(int[] original) {
 
         int[] copy = original.clone();
 
-        System.out.println("\nINSERTION SORT");
-
-        if (copy.length <= 100) {
-
-            System.out.println("Before: " + Arrays.toString(copy));
-        }
-
         InsertionSort insertion = new InsertionSort();
 
         long start = System.nanoTime();
-
         insertion.sort(copy);
-
         long end = System.nanoTime();
 
-        if (copy.length <= 100) {
-
-            System.out.println("After:  " + Arrays.toString(copy));
-        }
-
-        System.out.println("NanoTime: " + (end - start));
-
         verifySorted(copy);
+
+        System.out.println("Insertion Sort:         " + (end - start) + " ns");
     }
 
     private static void runHybridSort(int[] original, int threshold) {
 
         int[] copy = original.clone();
 
-        System.out.println("\nHYBRID SORT (Threshold " + threshold + ")");
-
-        if (copy.length <= 100) {
-
-            System.out.println("Before: " + Arrays.toString(copy));
-        }
-
         HybridSort hybrid = new HybridSort(threshold);
 
         long start = System.nanoTime();
-
         hybrid.sort(copy);
-
         long end = System.nanoTime();
 
-        if (copy.length <= 100) {
-
-            System.out.println("After:  " + Arrays.toString(copy));
-        }
-
-        System.out.println("NanoTime: " + (end - start));
-
         verifySorted(copy);
+
+        System.out.println("Hybrid (T=" + threshold + "):       " + (end - start) + " ns");
     }
 
     private static void verifySorted(int[] arr) {
@@ -132,7 +83,6 @@ public class Main {
         for (int i = 1; i < arr.length; i++) {
 
             if (arr[i] < arr[i - 1]) {
-
                 throw new RuntimeException("Array not sorted!");
             }
         }
@@ -145,7 +95,6 @@ public class Main {
         int[] arr = new int[size];
 
         for (int i = 0; i < size; i++) {
-
             arr[i] = random.nextInt(100000);
         }
 
@@ -157,7 +106,6 @@ public class Main {
         int[] arr = new int[size];
 
         for (int i = 0; i < size; i++) {
-
             arr[i] = i;
         }
 
@@ -169,7 +117,6 @@ public class Main {
         int[] arr = new int[size];
 
         for (int i = 0; i < size; i++) {
-
             arr[i] = size - i;
         }
 
@@ -187,13 +134,10 @@ public class Main {
         for (int i = 0; i < swaps; i++) {
 
             int a = random.nextInt(size);
-
             int b = random.nextInt(size);
 
             int temp = arr[a];
-
             arr[a] = arr[b];
-
             arr[b] = temp;
         }
 
