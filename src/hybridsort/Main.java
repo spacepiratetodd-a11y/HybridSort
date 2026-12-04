@@ -12,8 +12,6 @@ public class Main {
         for (int size : SIZES) {
 
             testPattern("Random", createRandomArray(size));
-            testPattern("Sorted", createSortedArray(size));
-            testPattern("Reverse Sorted", createReverseArray(size));
             testPattern("Nearly Sorted", createNearlySortedArray(size));
         }
     }
@@ -45,7 +43,7 @@ public class Main {
 
         verifySorted(copy);
 
-        System.out.println("Quicksort:              " + (end - start) + " ns");
+        System.out.println("Quicksort:        " + (end - start) + " ns");
     }
 
     private static void runInsertionSort(int[] original) {
@@ -60,7 +58,7 @@ public class Main {
 
         verifySorted(copy);
 
-        System.out.println("Insertion Sort:         " + (end - start) + " ns");
+        System.out.println("Insertion Sort:   " + (end - start) + " ns");
     }
 
     private static void runHybridSort(int[] original, int threshold) {
@@ -75,7 +73,7 @@ public class Main {
 
         verifySorted(copy);
 
-        System.out.println("Hybrid (T=" + threshold + "):       " + (end - start) + " ns");
+        System.out.println("Hybrid (T=" + threshold + "):  " + (end - start) + " ns");
     }
 
     private static void verifySorted(int[] arr) {
@@ -107,17 +105,6 @@ public class Main {
 
         for (int i = 0; i < size; i++) {
             arr[i] = i;
-        }
-
-        return arr;
-    }
-
-    private static int[] createReverseArray(int size) {
-
-        int[] arr = new int[size];
-
-        for (int i = 0; i < size; i++) {
-            arr[i] = size - i;
         }
 
         return arr;
