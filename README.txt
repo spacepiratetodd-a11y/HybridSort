@@ -2,7 +2,9 @@ Hybrid Sorting Algorithm Project
 
 Overview
 This project compares the performance of Quicksort, Insertion Sort, and a Hybrid Sort algorithm.
-The Hybrid Sort uses Quicksort to partition large portions of an array and switches to Insertion Sort when the size of a subarray becomes less than or equal to a configurable threshold value.
+The Hybrid Sort uses Quicksort to partition large portions of an array and switches to
+Insertion Sort when the size of a subarray becomes less than or equal to a
+configurable threshold value.
 
 Files
 - Main.java
@@ -12,11 +14,10 @@ Files
 - Project Report.pdf
 
 Running the Program
-1. Compile all Java source files.
-javac hybridsort/*.java
+1. Unzip the HybridSort files into your chosen IDE
+workspace. I use Eclipse.
 
-2. Run the Main class.
-java hybridsort.Main
+2. 
 
 Experiment Settings
 Threshold values tested:
